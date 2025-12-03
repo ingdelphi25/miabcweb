@@ -1,0 +1,99 @@
+10 CONSULTAS SQL COMUNES PARA FILTRAR RESULTADOS
+1️⃣ Filtrar por igualdad (=)
+
+Mostrar los estudiantes que están inscritos en el curso de Matemáticas.
+
+SELECT e.nombre, c.nombre AS curso
+FROM estudiantes e, cursos c, estudiantes_cursos ec
+WHERE e.id_estudiante = ec.id_estudiante
+  AND c.id_curso = ec.id_curso
+  AND c.nombre = 'Matemáticas';
+
+2️⃣ Filtrar con comparación (>, <, >=, <=)
+
+Mostrar estudiantes inscritos después del 1 de enero de 2024.
+
+SELECT e.nombre, c.nombre AS curso, ec.fecha_inscripcion
+FROM estudiantes e, cursos c, estudiantes_cursos ec
+WHERE e.id_estudiante = ec.id_estudiante
+  AND c.id_curso = ec.id_curso
+  AND ec.fecha_inscripcion > '2024-01-01';
+
+3️⃣ Filtrar con LIKE (búsquedas parciales)
+
+Buscar estudiantes cuyo nombre empiece con “A”.
+
+SELECT *
+FROM estudiantes
+WHERE nombre LIKE 'A%';
+
+
+🧠 % significa “cualquier cantidad de caracteres”.
+
+4️⃣ Filtrar con IN (varios valores)
+
+Mostrar estudiantes inscritos en los cursos Matemáticas, Historia o Física.
+
+SELECT e.nombre, c.nombre AS curso
+FROM estudiantes e, cursos c, estudiantes_cursos ec
+WHERE e.id_estudiante = ec.id_estudiante
+  AND c.id_curso = ec.id_curso
+  AND c.nombre IN ('Matemáticas', 'Historia', 'Física');
+
+5️⃣ Filtrar con BETWEEN (rango de valores)
+
+Mostrar inscripciones realizadas entre enero y marzo de 2024.
+
+SELECT e.nombre, c.nombre AS curso, ec.fecha_inscripcion
+FROM estudiantes e, cursos c, estudiantes_cursos ec
+WHERE e.id_estudiante = ec.id_estudiante
+  AND c.id_curso = ec.id_curso
+  AND ec.fecha_inscripcion BETWEEN '2024-01-01' AND '2024-03-31';
+
+6️⃣ Filtrar con IS NULL o IS NOT NULL
+
+Ver estudiantes que aún no tienen registrada fecha de inscripción.
+
+SELECT e.nombre
+FROM estudiantes e, estudiantes_cursos ec
+WHERE e.id_estudiante = ec.id_estudiante
+  AND ec.fecha_inscripcion IS NULL;
+
+7️⃣ Filtrar con DISTINCT (evitar duplicados)
+
+Mostrar los nombres únicos de los cursos en los que hay inscripciones.
+
+SELECT DISTINCT c.nombre
+FROM cursos c, estudiantes_cursos ec
+WHERE c.id_curso = ec.id_curso;
+
+8️⃣ Filtrar con AND / OR (condiciones múltiples)
+
+Mostrar estudiantes que están en Matemáticas o Física, pero inscritos después de 2024-01-01.
+
+SELECT e.nombre, c.nombre AS curso, ec.fecha_inscripcion
+FROM estudiantes e, cursos c, estudiantes_cursos ec
+WHERE e.id_estudiante = ec.id_estudiante
+  AND c.id_curso = ec.id_curso
+  AND (c.nombre = 'Matemáticas' OR c.nombre = 'Física')
+  AND ec.fecha_inscripcion > '2024-01-01';
+
+9️⃣ Filtrar con ORDER BY (ordenar resultados)
+
+Listar estudiantes ordenados alfabéticamente por nombre.
+
+SELECT nombre
+FROM estudiantes
+ORDER BY nombre ASC;
+
+
+(Usa DESC para descendente).
+
+🔟 Filtrar con LIMIT (restringir cantidad de resultados)
+
+Mostrar solo los 5 primeros estudiantes registrados.
+
+SELECT *
+FROM estudiantes
+ORDER BY id_estudiante
+LIMIT 5;
